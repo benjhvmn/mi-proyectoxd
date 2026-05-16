@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Panel Admin</title><link rel="stylesheet" href="style.css"></head>
+<body onload="cargarPanelAdmin()">
+    <header>
+        <div class="logo">Panel Staff</div>
+        <nav><a href="#" onclick="cerrarSesion()" class="btn-login" style="border-color:var(--error); color:var(--error);">Salir ❌</a></nav>
+    </header>
+
+    <div class="section" style="max-width: 1200px; padding: 40px 20px;">
+        <div class="form-grid" style="margin-bottom: 30px;">
+            <!-- Panel Barberos -->
+            <div class="booking-container" style="padding: 25px;">
+                <h3 style="color:var(--gold); margin-bottom:20px; text-transform:uppercase;">👨‍🦲 Estado de Barberos</h3>
+                <ul class="admin-list" id="listaBarberos"></ul>
+            </div>
+
+            <!-- Panel Servicios -->
+            <div class="booking-container" style="padding: 25px;">
+                <h3 style="color:var(--gold); margin-bottom:20px; text-transform:uppercase;">✂️ Administrar Servicios</h3>
+                <form id="formNuevoServicio" onsubmit="agregarServicio(event)" style="display:flex; gap:10px; margin-bottom: 20px;">
+                    <input type="text" id="nombreNuevoServicio" placeholder="Nombre del servicio" required style="padding:10px;">
+                    <input type="number" id="precioNuevoServicio" placeholder="Precio $" required style="padding:10px; width:120px;">
+                    <button type="submit" style="margin-top:0; padding:10px 15px; width:auto;">Añadir</button>
+                </form>
+                <ul class="admin-list" id="listaServicios"></ul>
+            </div>
+        </div>
+
+        <!-- Panel Citas -->
+        <div class="booking-container">
+            <h3 style="color:var(--gold); margin-bottom:20px; text-transform:uppercase;">📅 Registro de Reservas</h3>
+            <ul class="admin-list" id="listaCitas"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body></html>

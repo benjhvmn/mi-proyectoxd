@@ -1,0 +1,68 @@
+
+:root {
+    --bg-main: #0a0a0a; --bg-card: #151515; --bg-input: #222222; --gold: #c5a059;
+    --gold-hover: #e0b96b; --text-main: #ffffff; --text-muted: #999999;
+    --border-color: #333333; --error: #ff4d4d; --success: #27ae60;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Montserrat', 'Segoe UI', sans-serif; background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+
+header { background-color: rgba(10, 10, 10, 0.95); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gold); position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+.logo { font-size: 28px; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 3px; text-decoration: none; }
+nav { display: flex; gap: 30px; align-items: center; }
+nav a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+nav a:hover { color: var(--gold); }
+.btn-login { border: 1px solid var(--gold); padding: 8px 20px; border-radius: 30px; color: var(--gold); }
+.btn-login:hover { background: var(--gold); color: var(--bg-main); }
+
+.hero { height: 80vh; background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('img/hero.jpg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
+.hero h1 { font-size: 4.5rem; color: var(--gold); margin-bottom: 15px; letter-spacing: 2px; text-transform: uppercase; }
+.hero p { font-size: 1.2rem; max-width: 700px; color: #ccc; margin-bottom: 30px; }
+.hero-btn { background: var(--gold); color: var(--bg-main); padding: 15px 40px; font-size: 18px; font-weight: bold; text-decoration: none; border-radius: 5px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+.hero-btn:hover { background: var(--gold-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); }
+
+.section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+.section-title { text-align: center; font-size: 36px; color: var(--gold); margin-bottom: 50px; text-transform: uppercase; letter-spacing: 2px; }
+.section-title::after { content: ''; display: block; width: 80px; height: 3px; background: var(--gold); margin: 15px auto 0; }
+
+.barberos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+.barbero-card { background: var(--bg-card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border-color); transition: 0.4s; text-align: center; }
+.barbero-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+.barbero-img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-bottom: 2px solid var(--gold); }
+.barbero-info { padding: 20px; }
+.barbero-info h3 { font-size: 22px; color: var(--gold); margin-bottom: 5px; }
+
+.servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.servicio-card { background: var(--bg-card); padding: 30px; border-radius: 10px; border: 1px solid var(--border-color); text-align: center; transition: 0.3s; }
+.servicio-card:hover { background: #1a1a1a; border-color: var(--gold); }
+.servicio-card img { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; object-fit: cover; border: 2px solid var(--gold); }
+.servicio-card h4 { font-size: 20px; margin-bottom: 10px; }
+.servicio-card .precio { color: var(--gold); font-size: 24px; font-weight: bold; }
+
+.booking-container { background: var(--bg-card); padding: 40px; border-radius: 15px; border: 1px solid var(--border-color); box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+@media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 10px; font-weight: 600; color: var(--text-main); font-size: 14px; letter-spacing: 1px; }
+input, select { width: 100%; padding: 15px; background: var(--bg-input); border: 1px solid var(--border-color); color: white; border-radius: 8px; font-size: 16px; transition: border 0.3s; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) sepia(1) saturate(5) hue-rotate(175deg); cursor: pointer; }
+input:focus, select:focus { outline: none; border-color: var(--gold); }
+
+.horarios-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-top: 15px; }
+.hora-btn { background: var(--bg-input); border: 1px solid var(--border-color); color: white; padding: 12px; border-radius: 8px; cursor: pointer; text-align: center; transition: all 0.3s; font-size: 14px; font-weight: 500; }
+.hora-btn:hover:not(.disabled) { border-color: var(--gold); background: rgba(197, 160, 89, 0.1); transform: translateY(-2px); }
+.hora-btn.selected { background: var(--gold); color: var(--bg-main); font-weight: bold; border-color: var(--gold); box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4); }
+.hora-btn.disabled { background: #111; border-color: #222; color: #555; cursor: not-allowed; text-decoration: line-through; }
+
+button[type="submit"] { background: var(--gold); color: var(--bg-main); border: none; padding: 18px; border-radius: 8px; cursor: pointer; font-size: 18px; font-weight: bold; width: 100%; transition: 0.3s; text-transform: uppercase; margin-top: 20px; letter-spacing: 2px; }
+button[type="submit"]:hover:not(:disabled) { background: var(--gold-hover); transform: translateY(-2px); }
+button[type="submit"]:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+.admin-list { list-style: none; }
+.admin-list li { background: var(--bg-input); margin-bottom: 15px; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--gold); }
+.badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; color: white; }
+.bg-green { background: var(--success); }
+.bg-red { background: var(--error); }
+.btn-small { background: var(--gold); border: none; padding: 8px 15px; color: #000; border-radius: 5px; cursor: pointer; font-weight: bold; }
+.btn-small.bg-red { background: var(--error); color: white; }
+.btn-small.bg-green { background: var(--success); color: white; }

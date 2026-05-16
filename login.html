@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Login Admin</title><link rel="stylesheet" href="style.css"></head>
+<body style="display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column;">
+    <a href="index.html" class="logo" style="margin-bottom: 30px;">Deluxe Barber</a>
+    <div class="booking-container" style="width: 100%; max-width: 400px; text-align:center;">
+        <h2 style="color:var(--gold); margin-bottom:20px; text-transform:uppercase;">Acceso Staff</h2>
+        <form onsubmit="iniciarSesion(event)">
+            <div class="form-group" style="text-align:left;">
+                <label>Contraseña Maestra:</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit">INGRESAR</button>
+        </form>
+    </div>
+    <script src="app.js"></script>
+</body></html>
